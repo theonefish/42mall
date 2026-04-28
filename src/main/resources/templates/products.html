@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html class="light" lang="zh-CN">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>全部商品 - The Precision Merchant</title>
+    <link href="https://fonts.font.im" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.font.im" rel="preconnect"/>
+    <link href="https://fonts.font.im/css2?family=Inter:wght@300;400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.font.im/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed": "#1a1c1e",
+                    "inverse-on-surface": "#f0f0fd",
+                    "surface-variant": "#e1e1ef",
+                    "tertiary-container": "#c13301",
+                    "primary-fixed": "#dce1ff",
+                    "primary-fixed-dim": "#b6c4ff",
+                    "on-background": "#191b25",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#872100",
+                    "on-primary": "#ffffff",
+                    "inverse-primary": "#b6c4ff",
+                    "on-error": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#f3f2ff",
+                    "outline-variant": "#c3c5d9",
+                    "primary": "#0041c8",
+                    "secondary-fixed": "#e2e2e5",
+                    "tertiary-fixed": "#ffdbd1",
+                    "inverse-surface": "#2e303a",
+                    "surface-container-highest": "#e1e1ef",
+                    "primary-container": "#0055ff",
+                    "secondary": "#5d5e61",
+                    "on-secondary-container": "#636467",
+                    "on-surface": "#191b25",
+                    "on-secondary-fixed-variant": "#454749",
+                    "surface-tint": "#004dea",
+                    "surface-container-high": "#e7e7f5",
+                    "secondary-container": "#e2e2e5",
+                    "secondary-fixed-dim": "#c6c6c9",
+                    "on-secondary": "#ffffff",
+                    "on-surface-variant": "#434656",
+                    "on-error-container": "#93000a",
+                    "tertiary": "#972500",
+                    "outline": "#737688",
+                    "error-container": "#ffdad6",
+                    "surface-bright": "#faf8ff",
+                    "surface": "#faf8ff",
+                    "on-tertiary-fixed": "#3b0900",
+                    "surface-container": "#ededfb",
+                    "tertiary-fixed-dim": "#ffb5a0",
+                    "surface-dim": "#d9d9e6",
+                    "error": "#ba1a1a",
+                    "on-primary-fixed-variant": "#0039b3",
+                    "on-primary-container": "#e3e6ff",
+                    "on-tertiary-container": "#ffe1d9",
+                    "background": "#faf8ff",
+                    "on-primary-fixed": "#001551"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .font-headline { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .chinese-text { line-height: 1.65; }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<header class="fixed top-0 w-full z-50 bg-[#faf8ff]/80 backdrop-blur-xl transition-colors no-border tonal-stacking surface-container-low">
+    <div class="flex justify-between items-center px-12 py-4 w-full max-w-screen-2xl mx-auto">
+        <div class="flex items-center gap-12">
+            <a class="text-2xl font-bold tracking-tighter text-blue-700" href="/">The Precision Merchant</a>
+            <nav class="hidden lg:flex items-center gap-8" id="main-nav">
+                <a class="nav-link font-plus-jakarta-sans tracking-tight text-slate-600 hover:text-blue-700 transition-all" href="/wishlist">系列收藏</a>
+                <a class="nav-link font-plus-jakarta-sans tracking-tight text-slate-600 hover:text-blue-700 transition-all" href="/products?sort=new">新品上市</a>
+                <a class="nav-link font-plus-jakarta-sans tracking-tight text-slate-600 hover:text-blue-700 transition-all" href="/about">档案馆</a>
+                <a class="nav-link font-plus-jakarta-sans tracking-tight text-slate-600 hover:text-blue-700 transition-all" href="/gift-guide">社论</a>
+            </nav>
+        </div>
+        <div class="flex items-center gap-6">
+            <div class="relative hidden md:block">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm">search</span>
+                <input type="text" class="bg-surface-container-high border-none border-b-2 border-outline-variant focus:border-primary focus:ring-0 text-sm py-2 pl-10 pr-4 w-64 rounded-t-lg transition-all" placeholder="搜索精品..."/>
+            </div>
+            <button class="p-2 hover:bg-slate-100/50 rounded-full transition-colors scale-95 active:opacity-80">
+                <span class="material-symbols-outlined text-on-surface">person</span>
+            </button>
+            <button class="p-2 hover:bg-slate-100/50 rounded-full transition-colors scale-95 active:opacity-80 relative">
+                <span class="material-symbols-outlined text-on-surface">shopping_bag</span>
+                <span class="absolute top-1 right-1 w-2 h-2 bg-primary rounded-full"></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main class="pt-24 min-h-screen">
+    <section class="px-12 py-12 mb-20">
+        <div class="max-w-7xl mx-auto">
+            <h1 class="text-5xl font-extrabold tracking-tighter text-on-background mb-4 chinese-text">全部商品</h1>
+            <p class="text-on-surface-variant text-lg">探索我们精心挑选的全球精选商品</p>
+        </div>
+    </section>
+
+    <section class="px-12 mb-16">
+        <div class="max-w-7xl mx-auto">
+            <div class="bg-surface-container-low rounded-xl p-8 mb-8">
+                <div class="flex flex-wrap gap-4 items-center">
+                    <select id="categorySelect" class="px-6 py-3 rounded-lg bg-surface-container-high border-none text-on-surface font-medium hover:bg-surface-container transition-colors">
+                        <option value="">全部分类</option>
+                        <option value="1">电子产品</option>
+                        <option value="2">家居用品</option>
+                        <option value="3">时尚服饰</option>
+                        <option value="4">美妆护肤</option>
+                    </select>
+                    <select id="sortSelect" class="px-6 py-3 rounded-lg bg-surface-container-high border-none text-on-surface font-medium hover:bg-surface-container transition-colors">
+                        <option value="">默认排序</option>
+                        <option value="price_asc">价格从低到高</option>
+                        <option value="price_desc">价格从高到低</option>
+                        <option value="sales">销量优先</option>
+                    </select>
+                    <div class="relative flex-1 min-w-64">
+                        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant">search</span>
+                        <input id="searchInput" type="text" placeholder="搜索商品..." class="w-full pl-10 pr-4 py-3 rounded-lg bg-surface-container-high border-none focus:ring-2 focus:ring-primary focus:outline-none text-on-surface placeholder:text-outline-variant"/>
+                    </div>
+                    <button id="searchBtn" class="bg-primary text-on-primary px-8 py-3 rounded-lg font-semibold hover:bg-primary-container transition-all active:scale-95">
+                        搜索
+                    </button>
+                </div>
+            </div>
+
+            <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            </div>
+
+            <div id="pagination" class="mt-12 flex justify-center gap-2">
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="w-full py-16 mt-20 bg-[#f3f2ff] no-border bg-shift-tonal">
+    <div class="max-w-7xl mx-auto px-12 grid grid-cols-1 md:grid-cols-4 gap-12">
+        <div class="col-span-1 md:col-span-1">
+            <a class="text-lg font-bold text-blue-700 block mb-6" href="/">The Precision Merchant</a>
+            <p class="text-slate-500 text-sm leading-relaxed mb-6 chinese-text">
+                致力于将建筑学的严谨与艺术的感性带入日常生活。每一件单品，皆是精密策划。
+            </p>
+            <div class="flex gap-4">
+                <a class="w-8 h-8 flex items-center justify-center rounded-full bg-slate-200 hover:bg-primary hover:text-white transition-colors" href="#">
+                    <span class="material-symbols-outlined text-sm">share</span>
+                </a>
+                <a class="w-8 h-8 flex items-center justify-center rounded-full bg-slate-200 hover:bg-primary hover:text-white transition-colors" href="#">
+                    <span class="material-symbols-outlined text-sm">camera_alt</span>
+                </a>
+            </div>
+        </div>
+        <div>
+            <h4 class="font-bold text-on-background mb-6 chinese-text">选购中心</h4>
+            <ul class="space-y-4">
+                <li><a class="text-slate-500 hover:text-blue-700 transition-all text-sm chinese-text" href="/products">最新到货</a></li>
+                <li><a class="text-slate-500 hover:text-blue-700 transition-all text-sm chinese-text" href="/products?category=designer">设计师联名</a></li>
+                <li><a class="text-slate-500 hover:text-blue-700 transition-all text-sm chinese-text" href="/products?category=classic">永恒经典</a></li>
+                <li><a class="text-slate-500 hover:text-blue-700 transition-all text-sm chinese-text" href="/gift-guide">礼品指南</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="font-bold text-on-background mb-6 chinese-text">客户支持</h4>
+            <ul class="space-y-4">
+                <li><a class="text-slate-500 hover:text-blue-700 transition-all text-sm chinese-text" href="/shipping">配送政策</a></li>
+                <li><a class="text-slate-500 hover:text-blue-700 transition-all text-sm chinese-text" href="/returns">退换保障</a></li>
+                <li><a class="text-slate-500 hover:text-blue-700 transition-all text-sm chinese-text" href="/sustainability">可持续发展</a></li>
+                <li><a class="text-slate-500 hover:text-blue-700 transition-all text-sm chinese-text" href="/contact">联系我们</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="font-bold text-on-background mb-6 chinese-text">品牌资讯</h4>
+            <ul class="space-y-4">
+                <li><a class="text-slate-500 hover:text-blue-700 transition-all text-sm chinese-text" href="/about">我们的故事</a></li>
+                <li><a class="text-slate-500 hover:text-blue-700 transition-all text-sm chinese-text" href="/sustainability">可持续发展</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-12 mt-16 pt-8 border-t border-slate-200">
+        <p class="text-xs text-slate-500">© 2024 The Precision Merchant. All Rights Reserved. 沪ICP备20240001号</p>
+    </div>
+</footer>
+
+<script>
+    let currentPage = 0;
+    const pageSize = 8;
+
+    async function loadProducts(page = 0, category = '', keyword = '', sort = '') {
+        currentPage = page;
+        try {
+            let url = `/api/products?page=${page}&size=${pageSize}`;
+            if (category) url += `&categoryId=${category}`;
+            if (keyword) url += `&keyword=${encodeURIComponent(keyword)}`;
+            if (sort) url += `&sort=${sort}`;
+
+            const response = await fetch(url);
+            const data = await response.json();
+
+            if (data.success) {
+                renderProducts(data.data.content);
+                renderPagination(data.data);
+            }
+        } catch (error) {
+            console.error('加载商品失败:', error);
+        }
+    }
+
+    function renderProducts(products) {
+        const grid = document.getElementById('productsGrid');
+        grid.innerHTML = products.map(product => `
+            <div class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+                <a href="/products/${product.id}" class="block relative aspect-[3/4] rounded-lg bg-surface-container overflow-hidden mb-6">
+                    <img alt="${product.name}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="${product.imageUrl || '/images/earphones.svg'}" onerror="this.onerror=null;this.src='/images/earphones.svg';"/>
+                    <div class="absolute top-4 left-4">
+                        <span class="bg-white/90 backdrop-blur px-3 py-1 text-[10px] font-bold tracking-widest rounded-sm text-on-background">${product.categoryName || '默认分类'}</span>
+                    </div>
+                    <button class="absolute bottom-4 right-16 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 z-10" onclick="event.preventDefault(); event.stopPropagation(); addToWishlist(${product.id}, '${product.name}', '${product.description || ''}', '${product.imageUrl}', ${product.price})">
+                        <span class="material-symbols-outlined text-on-background">favorite</span>
+                    </button>
+                    <button class="absolute bottom-4 right-4 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 z-10" onclick="event.preventDefault(); event.stopPropagation(); addToCart(${product.id})">
+                        <span class="material-symbols-outlined text-on-background">add_shopping_cart</span>
+                    </button>
+                </a>
+                <div class="flex flex-col gap-1 p-4">
+                    <a href="/products/${product.id}" class="text-lg font-bold text-on-surface group-hover:text-primary transition-colors chinese-text">${product.name}</a>
+                    <p class="text-sm text-outline-variant mb-3 line-clamp-2">${product.description || ''}</p>
+                    <div class="flex items-center gap-3">
+                        <span class="text-xl font-bold text-primary">¥ ${product.price.toFixed(2)}</span>
+                        ${product.originalPrice ? `<span class="text-sm text-outline line-through">¥ ${product.originalPrice.toFixed(2)}</span>` : ''}
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function renderPagination(pageData) {
+        const pagination = document.getElementById('pagination');
+        const totalPages = pageData.totalPages;
+        
+        if (totalPages <= 1) {
+            pagination.innerHTML = '';
+            return;
+        }
+
+        let html = '';
+        for (let i = 0; i < totalPages; i++) {
+            html += `
+                <button onclick="loadProducts(${i})" class="px-6 py-3 rounded-lg ${currentPage === i ? 'bg-primary text-on-primary' : 'bg-surface-container-high hover:bg-surface-container transition-colors text-on-surface'} font-medium">
+                    ${i + 1}
+                </button>
+            `;
+        }
+        pagination.innerHTML = html;
+    }
+
+    function addToCart(productId) {
+        fetch(`/api/cart/add?productId=${productId}&quantity=1`, {
+            method: 'POST'
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert('已加入购物车');
+            } else {
+                alert(data.message || '加入购物车失败');
+            }
+        })
+        .catch(error => {
+            console.error('加入购物车失败:', error);
+        });
+    }
+    
+    async function addToWishlist(productId, productName, productDescription, productImageUrl, productPrice) {
+        try {
+            const response = await fetch(`/api/wishlist/add?productId=${productId}&productName=${encodeURIComponent(productName)}&productDescription=${encodeURIComponent(productDescription || '')}&productImageUrl=${encodeURIComponent(productImageUrl || '')}&productPrice=${productPrice}`, {
+                method: 'POST'
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                alert('已加入收藏');
+            } else {
+                alert(data.message || '加入收藏失败');
+            }
+        } catch (error) {
+            console.error('添加到心愿清单失败:', error);
+        }
+    }
+
+    document.getElementById('searchBtn').addEventListener('click', () => {
+        const keyword = document.getElementById('searchInput').value;
+        const category = document.getElementById('categorySelect').value;
+        const sort = document.getElementById('sortSelect').value;
+        loadProducts(0, category, keyword, sort);
+    });
+
+    document.getElementById('searchInput').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            document.getElementById('searchBtn').click();
+        }
+    });
+
+    document.getElementById('categorySelect').addEventListener('change', () => {
+        const category = document.getElementById('categorySelect').value;
+        const keyword = document.getElementById('searchInput').value;
+        loadProducts(0, category, keyword);
+    });
+
+    document.getElementById('sortSelect').addEventListener('change', () => {
+        const category = document.getElementById('categorySelect').value;
+        const keyword = document.getElementById('searchInput').value;
+        const sort = document.getElementById('sortSelect').value;
+        loadProducts(0, category, keyword, sort);
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        loadProducts();
+        highlightNav();
+    });
+
+    // 导航栏当前页面高亮
+    function highlightNav() {
+        const path = window.location.pathname + window.location.search;
+        document.querySelectorAll('#main-nav .nav-link').forEach(link => {
+            const href = link.getAttribute('href');
+            if (path === href || (href !== '/' && path.startsWith(href))) {
+                link.classList.add('active');
+                link.style.color = '#0041c8';
+                link.style.fontWeight = '600';
+            }
+        });
+    }
+</script>
+</body>
+</html>

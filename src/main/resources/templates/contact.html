@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head('联系我们')}"></head>
+<body class="bg-background text-on-background antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+
+<header th:replace="~{fragments/common :: header}"></header>
+
+<main class="pt-24 min-h-screen">
+    <section class="max-w-4xl mx-auto px-6 py-16">
+        <h1 class="text-4xl font-extrabold tracking-tighter mb-4 chinese-text">联系我们</h1>
+        <p class="text-outline text-lg mb-12 chinese-text">如有订单、售后或合作问题，请通过以下渠道联系我们。</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            <div class="bg-surface-container rounded-xl p-6">
+                <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                    <span class="material-symbols-outlined text-primary text-2xl">email</span>
+                </div>
+                <h3 class="text-lg font-bold mb-2">客服邮箱</h3>
+                <p class="text-outline text-sm">support@precisionmerchant.com</p>
+                <p class="text-outline text-sm">工作日 24 小时内回复</p>
+            </div>
+            <div class="bg-surface-container rounded-xl p-6">
+                <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                    <span class="material-symbols-outlined text-primary text-2xl">phone</span>
+                </div>
+                <h3 class="text-lg font-bold mb-2">客服热线</h3>
+                <p class="text-outline text-sm">400-888-9999</p>
+                <p class="text-outline text-sm">工作日 9:00 - 18:00</p>
+            </div>
+        </div>
+
+        <div class="bg-surface-container-low rounded-xl p-8">
+            <h2 class="text-2xl font-bold mb-6 chinese-text">常见问题</h2>
+            <p class="text-outline mb-4 chinese-text">在联系我们之前，您可以先查看常见问题解答，可能会更快找到答案。</p>
+            <a href="/faq" class="text-primary font-semibold hover:underline">查看常见问题 →</a>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/common :: footer}"></footer>
+
+<script>
+document.getElementById('global-search')?.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        const keyword = e.target.value.trim();
+        if (keyword) window.location.href = '/products?keyword=' + encodeURIComponent(keyword);
+    }
+});
+</script>
+
+</body>
+</html>

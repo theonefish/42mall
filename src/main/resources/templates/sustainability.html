@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head('可持续发展')}"></head>
+<body class="bg-background text-on-background antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+
+<header th:replace="~{fragments/common :: header}"></header>
+
+<main class="pt-24 min-h-screen">
+    <section class="max-w-4xl mx-auto px-6 py-16">
+        <h1 class="text-4xl font-extrabold tracking-tighter mb-4 chinese-text">可持续发展</h1>
+        <p class="text-outline text-lg mb-12 chinese-text">我们持续优化选品、包装与物流，致力于降低环境影响。</p>
+
+        <div class="space-y-8">
+            <div class="bg-surface-container rounded-xl p-6">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <span class="material-symbols-outlined text-green-600 text-2xl">recycling</span>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold mb-2 chinese-text">环保包装</h2>
+                        <p class="text-outline leading-relaxed chinese-text">我们采用 100% 可回收包装材料，减少塑料使用。每个包裹都经过精心设计，在保证商品安全的同时最小化包装体积。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-surface-container rounded-xl p-6">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <span class="material-symbols-outlined text-green-600 text-2xl">forest</span>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold mb-2 chinese-text">绿色选品</h2>
+                        <p class="text-outline leading-relaxed chinese-text">优先选择使用环保材料、采用可持续生产方式的品牌。我们设立了严格的供应商环保标准，确保每一件商品都符合我们的可持续发展理念。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-surface-container rounded-xl p-6">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <span class="material-symbols-outlined text-green-600 text-2xl">local_shipping</span>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold mb-2 chinese-text">低碳物流</h2>
+                        <p class="text-outline leading-relaxed chinese-text">与物流合作伙伴共同优化配送路线，减少运输过程中的碳排放。在部分城市试点使用新能源车辆进行配送。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/common :: footer}"></footer>
+
+<script>
+document.getElementById('global-search')?.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        const keyword = e.target.value.trim();
+        if (keyword) window.location.href = '/products?keyword=' + encodeURIComponent(keyword);
+    }
+});
+</script>
+
+</body>
+</html>

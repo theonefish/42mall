@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head('常见问题')}"></head>
+<body class="bg-background text-on-background antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+
+<header th:replace="~{fragments/common :: header}"></header>
+
+<main class="pt-24 min-h-screen">
+    <section class="max-w-4xl mx-auto px-6 py-16">
+        <h1 class="text-4xl font-extrabold tracking-tighter mb-4 chinese-text">常见问题</h1>
+        <p class="text-outline text-lg mb-12 chinese-text">这里整理了用户最关心的下单、支付、配送和售后问题。</p>
+
+        <div class="space-y-6">
+            <details class="bg-surface-container rounded-xl p-6 group">
+                <summary class="font-semibold cursor-pointer list-none flex justify-between items-center">
+                    <span>如何下单购买商品？</span>
+                    <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+                </summary>
+                <p class="text-outline mt-4 chinese-text">浏览商品页面，选择心仪商品后点击"加入购物车"，然后进入购物车确认商品信息，点击"结算"填写收货地址并完成支付即可。</p>
+            </details>
+            <details class="bg-surface-container rounded-xl p-6 group">
+                <summary class="font-semibold cursor-pointer list-none flex justify-between items-center">
+                    <span>支持哪些支付方式？</span>
+                    <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+                </summary>
+                <p class="text-outline mt-4 chinese-text">目前支持支付宝、微信支付、银联卡支付。所有支付方式均经过安全加密，请放心使用。</p>
+            </details>
+            <details class="bg-surface-container rounded-xl p-6 group">
+                <summary class="font-semibold cursor-pointer list-none flex justify-between items-center">
+                    <span>订单多久能发货？</span>
+                    <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+                </summary>
+                <p class="text-outline mt-4 chinese-text">一般情况下，订单在付款后 1-2 个工作日内发货。预售商品以页面标注的发货时间为准。</p>
+            </details>
+            <details class="bg-surface-container rounded-xl p-6 group">
+                <summary class="font-semibold cursor-pointer list-none flex justify-between items-center">
+                    <span>如何申请退换货？</span>
+                    <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+                </summary>
+                <p class="text-outline mt-4 chinese-text">收货后 7 天内，如商品未使用且包装完好，可在"我的订单"中申请退换货。具体规则请查看<a href="/returns" class="text-primary hover:underline">退换保障</a>页面。</p>
+            </details>
+            <details class="bg-surface-container rounded-xl p-6 group">
+                <summary class="font-semibold cursor-pointer list-none flex justify-between items-center">
+                    <span>忘记密码怎么办？</span>
+                    <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+                </summary>
+                <p class="text-outline mt-4 chinese-text">在登录页面点击"忘记密码"，输入注册邮箱，我们会发送密码重置链接到您的邮箱。</p>
+            </details>
+        </div>
+
+        <div class="mt-12 text-center">
+            <p class="text-outline mb-4">还有其他问题？</p>
+            <a href="/contact" class="bg-primary text-on-primary px-6 py-3 rounded-md font-semibold inline-block hover:bg-primary-container transition-colors">联系客服</a>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/common :: footer}"></footer>
+
+<script>
+document.getElementById('global-search')?.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        const keyword = e.target.value.trim();
+        if (keyword) window.location.href = '/products?keyword=' + encodeURIComponent(keyword);
+    }
+});
+</script>
+
+</body>
+</html>

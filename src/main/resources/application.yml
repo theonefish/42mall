@@ -1,0 +1,76 @@
+# 应用配置
+server:
+  port: 8080
+  servlet:
+    context-path: /
+    session:
+      timeout: 30m
+  error:
+    include-message: always
+    include-binding-errors: always
+
+# Spring配置
+spring:
+  # 应用名称
+  application:
+    name: 42mall
+  # 数据源配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/42mall?useSSL=false&serverTimezone=UTC&characterEncoding=utf8
+    username: root
+    password: 123456
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+  # JPA配置
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        jdbc:
+          batch_size: 20
+    open-in-view: false
+  # Thymeleaf配置
+  thymeleaf:
+    cache: false
+    prefix: classpath:/templates/
+    suffix: .html
+    mode: HTML
+    encoding: UTF-8
+  # 静态资源配置
+  web:
+    resources:
+      static-locations: classpath:/static/
+      chain:
+        strategy:
+          content:
+            enabled: true
+        cache: true
+
+# 日志配置
+logging:
+  level:
+    root: INFO
+    com.merchant: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+
+# 自定义配置
+merchant:
+  # 上传配置
+  upload:
+    path: uploads/
+    max-size: 10MB
+    allowed-types: jpg,jpeg,png,gif
+  # 分页配置
+  pagination:
+    default-page-size: 12
+    max-page-size: 100

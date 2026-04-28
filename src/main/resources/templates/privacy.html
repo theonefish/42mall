@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head('隐私政策')}"></head>
+<body class="bg-background text-on-background antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+
+<header th:replace="~{fragments/common :: header}"></header>
+
+<main class="pt-24 min-h-screen">
+    <section class="max-w-4xl mx-auto px-6 py-16">
+        <h1 class="text-4xl font-extrabold tracking-tighter mb-4 chinese-text">隐私政策</h1>
+        <p class="text-outline text-lg mb-12 chinese-text">本页面说明我们如何收集、使用与保护您的个人信息。</p>
+
+        <div class="space-y-8">
+            <div class="bg-surface-container rounded-xl p-6">
+                <h2 class="text-xl font-bold mb-3 chinese-text">信息收集</h2>
+                <p class="text-outline leading-relaxed chinese-text">我们收集的信息包括：账户信息（用户名、邮箱、手机号）、订单信息（收货地址、购买记录）、设备信息（IP地址、浏览器类型）。这些信息仅用于提供服务和改进用户体验。</p>
+            </div>
+            <div class="bg-surface-container rounded-xl p-6">
+                <h2 class="text-xl font-bold mb-3 chinese-text">信息使用</h2>
+                <p class="text-outline leading-relaxed chinese-text">您的信息将用于：处理订单和配送、提供客户服务、发送订单状态通知、改进网站功能。我们不会将您的个人信息出售给第三方。</p>
+            </div>
+            <div class="bg-surface-container rounded-xl p-6">
+                <h2 class="text-xl font-bold mb-3 chinese-text">信息保护</h2>
+                <p class="text-outline leading-relaxed chinese-text">我们采用业界标准的安全措施保护您的数据，包括 SSL 加密传输、数据库加密存储、访问权限控制等。</p>
+            </div>
+            <div class="bg-surface-container rounded-xl p-6">
+                <h2 class="text-xl font-bold mb-3 chinese-text">Cookie 使用</h2>
+                <p class="text-outline leading-relaxed chinese-text">我们使用 Cookie 来记住您的登录状态、保存购物车内容和个性化推荐。您可以在浏览器设置中管理 Cookie 偏好。</p>
+            </div>
+        </div>
+
+        <div class="mt-12 text-center">
+            <a href="/terms" class="text-primary font-semibold hover:underline">查看服务条款 →</a>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/common :: footer}"></footer>
+
+<script>
+document.getElementById('global-search')?.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        const keyword = e.target.value.trim();
+        if (keyword) window.location.href = '/products?keyword=' + encodeURIComponent(keyword);
+    }
+});
+</script>
+
+</body>
+</html>

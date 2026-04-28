@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head('我们的故事')}"></head>
+<body class="bg-background text-on-background antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+
+<header th:replace="~{fragments/common :: header}"></header>
+
+<main class="pt-24 min-h-screen">
+    <!-- Hero 区域 -->
+    <section class="relative h-[400px] bg-surface-container overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-primary/90 to-primary-container/80"></div>
+        <div class="relative z-10 max-w-4xl mx-auto px-6 h-full flex flex-col justify-center text-white">
+            <h1 class="text-5xl font-extrabold tracking-tighter mb-4 chinese-text">我们的故事</h1>
+            <p class="text-xl text-white/80 max-w-xl chinese-text">The Precision Merchant 致力于把全球好物带给每一位用户，让品质生活触手可及。</p>
+        </div>
+    </section>
+
+    <!-- 品牌理念 -->
+    <section class="max-w-4xl mx-auto px-6 py-20">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+            <div>
+                <span class="text-primary font-bold text-sm tracking-widest mb-4 block">品牌使命</span>
+                <h2 class="text-3xl font-bold tracking-tight mb-6 chinese-text">甄选全球精品，传递品质生活</h2>
+                <p class="text-outline leading-relaxed mb-6 chinese-text">我们相信，好的设计能够改变生活。每一件入选的商品都经过严格筛选，确保兼具美学价值与实用功能。从家居用品到个人配饰，我们只为用户提供最好的选择。</p>
+                <p class="text-outline leading-relaxed chinese-text">自2020年成立以来，我们已与全球超过200个设计师品牌建立合作，为超过50万用户提供 curated shopping 体验。</p>
+            </div>
+            <div class="bg-surface-container rounded-xl p-8">
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="text-center">
+                        <div class="text-4xl font-extrabold text-primary mb-2">200+</div>
+                        <div class="text-sm text-outline">合作品牌</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-extrabold text-primary mb-2">50万</div>
+                        <div class="text-sm text-outline">满意用户</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-extrabold text-primary mb-2">30+</div>
+                        <div class="text-sm text-outline">覆盖国家</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-extrabold text-primary mb-2">99%</div>
+                        <div class="text-sm text-outline">好评率</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 我们的价值观 -->
+    <section class="bg-surface-container-low py-20">
+        <div class="max-w-4xl mx-auto px-6">
+            <h2 class="text-3xl font-bold tracking-tight mb-12 text-center chinese-text">我们的价值观</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-surface rounded-xl p-6">
+                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                        <span class="material-symbols-outlined text-primary text-2xl">verified</span>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 chinese-text">品质至上</h3>
+                    <p class="text-sm text-outline chinese-text">每一件商品都经过严格的质量把控，确保为用户提供最优质的购物体验。</p>
+                </div>
+                <div class="bg-surface rounded-xl p-6">
+                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                        <span class="material-symbols-outlined text-primary text-2xl">eco</span>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 chinese-text">可持续发展</h3>
+                    <p class="text-sm text-outline chinese-text">我们优先选择环保材料和可持续生产方式，为地球的未来负责。</p>
+                </div>
+                <div class="bg-surface rounded-xl p-6">
+                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                        <span class="material-symbols-outlined text-primary text-2xl">favorite</span>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 chinese-text">用户至上</h3>
+                    <p class="text-sm text-outline chinese-text">以用户需求为中心，提供贴心的售前咨询和完善的售后服务。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 行动号召 -->
+    <section class="max-w-4xl mx-auto px-6 py-20 text-center">
+        <h2 class="text-3xl font-bold tracking-tight mb-6 chinese-text">开始探索</h2>
+        <p class="text-outline mb-8 chinese-text">发现属于你的品质好物，开启精致生活之旅。</p>
+        <div class="flex gap-4 justify-center">
+            <a href="/products" class="bg-primary hover:bg-primary-container text-on-primary px-8 py-3 rounded-md font-semibold transition-transform active:scale-95 inline-block">
+                浏览商品
+            </a>
+            <a href="/contact" class="border border-outline-variant hover:bg-surface-container px-8 py-3 rounded-md font-semibold transition-all inline-block">
+                联系我们
+            </a>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/common :: footer}"></footer>
+
+<script>
+// 全局搜索功能
+document.getElementById('global-search')?.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        const keyword = e.target.value.trim();
+        if (keyword) window.location.href = '/products?keyword=' + encodeURIComponent(keyword);
+    }
+});
+</script>
+
+</body>
+</html>

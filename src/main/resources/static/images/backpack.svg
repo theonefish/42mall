@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <rect width="600" height="600" fill="#fff5ee"/>
+  <path d="M200 420 L220 200 Q230 160 270 160 L330 160 Q370 160 380 200 L400 420 Q402 440 385 440 L215 440 Q198 440 200 420 Z" fill="#0041c8" opacity="0.1" stroke="#0041c8" stroke-width="4"/>
+  <rect x="240" y="155" width="120" height="8" rx="4" fill="#0041c8" opacity="0.3"/>
+  <path d="M260 240 L340 240 L335 350 L265 350 Z" fill="#0041c8" opacity="0.08"/>
+  <rect x="265" y="360" width="70" height="5" rx="2" fill="#0041c8" opacity="0.15"/>
+  <circle cx="230" cy="420" r="4" fill="#0041c8" opacity="0.4"/>
+  <circle cx="370" cy="420" r="4" fill="#0041c8" opacity="0.4"/>
+  <path d="M230 420 Q230 450 210 460 Q190 470 200 490" fill="none" stroke="#0041c8" stroke-width="2" opacity="0.3"/>
+  <path d="M370 420 Q370 450 390 460 Q410 470 400 490" fill="none" stroke="#0041c8" stroke-width="2" opacity="0.3"/>
+  <text x="300" y="510" text-anchor="middle" font-family="Inter, sans-serif" font-size="22" fill="#0041c8" font-weight="600">时尚背包</text>
+  <text x="300" y="545" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#737688">简约设计 · 大容量</text>
+</svg>

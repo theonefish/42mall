@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head('商品详情')}"></head>
+<body class="bg-background text-on-background antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+
+<header th:replace="~{fragments/common :: header}"></header>
+
+<main class="pt-24 min-h-screen">
+    <div class="max-w-6xl mx-auto px-6 py-12">
+        <!-- 面包屑导航 -->
+        <nav class="flex items-center gap-2 text-sm text-outline mb-8">
+            <a href="/" class="hover:text-primary transition-colors">首页</a>
+            <span class="material-symbols-outlined text-xs">chevron_right</span>
+            <a href="/products" class="hover:text-primary transition-colors">全部商品</a>
+            <span class="material-symbols-outlined text-xs">chevron_right</span>
+            <span id="breadcrumb-name" class="text-on-surface">加载中...</span>
+        </nav>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <!-- 商品图片 -->
+            <div class="bg-surface-container rounded-xl overflow-hidden">
+                <img id="product-image" src="" alt="" class="w-full aspect-square object-cover" onerror="this.onerror=null;this.src='/images/earphones.svg';">
+            </div>
+
+            <!-- 商品信息 -->
+            <div class="flex flex-col">
+                <div id="product-category" class="text-sm text-outline mb-2"></div>
+                <h1 id="product-name" class="text-3xl font-extrabold tracking-tight mb-4 chinese-text">加载中...</h1>
+
+                <div class="flex items-end gap-3 mb-6">
+                    <span id="product-price" class="text-3xl font-bold text-primary"></span>
+                    <span id="product-original-price" class="text-lg text-outline line-through hidden"></span>
+                </div>
+
+                <p id="product-description" class="text-outline leading-relaxed mb-8 chinese-text"></p>
+
+                <!-- 数量选择 -->
+                <div class="flex items-center gap-4 mb-8">
+                    <span class="text-sm font-medium">数量</span>
+                    <div class="flex items-center border border-outline-variant rounded-lg">
+                        <button id="qty-minus" class="px-3 py-2 hover:bg-surface-container transition-colors">
+                            <span class="material-symbols-outlined text-sm">remove</span>
+                        </button>
+                        <input id="qty-input" type="number" value="1" min="1" class="w-12 text-center border-x border-outline-variant py-2 bg-transparent">
+                        <button id="qty-plus" class="px-3 py-2 hover:bg-surface-container transition-colors">
+                            <span class="material-symbols-outlined text-sm">add</span>
+                        </button>
+                    </div>
+                    <span id="stock-info" class="text-sm text-outline"></span>
+                </div>
+
+                <!-- 操作按钮 -->
+                <div class="flex gap-4 mb-8">
+                    <button id="add-to-cart-btn" class="flex-1 bg-primary hover:bg-primary-container text-on-primary py-4 rounded-md font-semibold transition-all active:scale-95 flex items-center justify-center gap-2">
+                        <span class="material-symbols-outlined">shopping_bag</span>
+                        加入购物车
+                    </button>
+                    <button id="wishlist-btn" class="px-6 py-4 border border-outline-variant rounded-md hover:bg-surface-container transition-colors flex items-center gap-2">
+                        <span class="material-symbols-outlined">favorite_border</span>
+                        收藏
+                    </button>
+                </div>
+
+                <!-- 服务承诺 -->
+                <div class="grid grid-cols-3 gap-4 py-6 border-t border-outline-variant/50">
+                    <div class="text-center">
+                        <span class="material-symbols-outlined text-primary mb-1">local_shipping</span>
+                        <p class="text-xs text-outline">全国配送</p>
+                    </div>
+                    <div class="text-center">
+                        <span class="material-symbols-outlined text-primary mb-1">verified</span>
+                        <p class="text-xs text-outline">正品保证</p>
+                    </div>
+                    <div class="text-center">
+                        <span class="material-symbols-outlined text-primary mb-1">replay</span>
+                        <p class="text-xs text-outline">7天退换</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/common :: footer}"></footer>
+
+<script>
+// 获取商品ID
+const productId = window.location.pathname.split('/').pop();
+let currentProduct = null;
+
+// 加载商品详情
+async function loadProduct() {
+    try {
+        const res = await fetch('/api/products/' + productId);
+        const data = await res.json();
+        if (!data.success) {
+            document.getElementById('product-name').textContent = '商品不存在';
+            return;
+        }
+        currentProduct = data.data;
+        renderProduct(currentProduct);
+    } catch (e) {
+        console.error('加载商品失败:', e);
+        document.getElementById('product-name').textContent = '加载失败';
+    }
+}
+
+// 渲染商品
+function renderProduct(p) {
+    document.getElementById('breadcrumb-name').textContent = p.name;
+    document.getElementById('product-name').textContent = p.name;
+    document.getElementById('product-description').textContent = p.description || '暂无描述';
+    document.getElementById('product-price').textContent = '¥ ' + p.price;
+
+    if (p.originalPrice && p.originalPrice > p.price) {
+        const op = document.getElementById('product-original-price');
+        op.textContent = '¥ ' + p.originalPrice;
+        op.classList.remove('hidden');
+    }
+
+    const img = document.getElementById('product-image');
+    img.src = p.imageUrl || '/images/earphones.svg';
+    img.alt = p.name;
+
+    document.getElementById('product-category').textContent = p.categoryName || '精选商品';
+    document.getElementById('stock-info').textContent = p.stockQuantity > 0 ? '库存 ' + p.stockQuantity + ' 件' : '暂时缺货';
+
+    if (p.stockQuantity <= 0) {
+        document.getElementById('add-to-cart-btn').disabled = true;
+        document.getElementById('add-to-cart-btn').textContent = '暂时缺货';
+        document.getElementById('add-to-cart-btn').classList.add('opacity-50', 'cursor-not-allowed');
+    }
+}
+
+// 数量加减
+document.getElementById('qty-minus').addEventListener('click', () => {
+    const input = document.getElementById('qty-input');
+    if (input.value > 1) input.value--;
+});
+document.getElementById('qty-plus').addEventListener('click', () => {
+    const input = document.getElementById('qty-input');
+    input.value++;
+});
+
+// 加入购物车
+document.getElementById('add-to-cart-btn').addEventListener('click', async () => {
+    if (!currentProduct) return;
+    const qty = parseInt(document.getElementById('qty-input').value);
+    try {
+        const res = await fetch('/api/cart/add?productId=' + currentProduct.id + '&quantity=' + qty, { method: 'POST' });
+        const data = await res.json();
+        if (data.success) {
+            alert('已加入购物车！');
+            updateCartCount();
+        } else {
+            alert(data.message || '加入失败');
+        }
+    } catch (e) {
+        alert('请先登录');
+    }
+});
+
+// 更新购物车数量
+function updateCartCount() {
+    // 可以在这里添加获取购物车数量的逻辑
+}
+
+document.getElementById('global-search')?.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        const keyword = e.target.value.trim();
+        if (keyword) window.location.href = '/products?keyword=' + encodeURIComponent(keyword);
+    }
+});
+
+// 初始化
+loadProduct();
+</script>
+
+</body>
+</html>

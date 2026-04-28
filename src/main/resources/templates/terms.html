@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head('服务条款')}"></head>
+<body class="bg-background text-on-background antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+
+<header th:replace="~{fragments/common :: header}"></header>
+
+<main class="pt-24 min-h-screen">
+    <section class="max-w-4xl mx-auto px-6 py-16">
+        <h1 class="text-4xl font-extrabold tracking-tighter mb-4 chinese-text">服务条款</h1>
+        <p class="text-outline text-lg mb-12 chinese-text">本页面说明使用 The Precision Merchant 平台服务时适用的条款与责任边界。</p>
+
+        <div class="space-y-8">
+            <div class="bg-surface-container rounded-xl p-6">
+                <h2 class="text-xl font-bold mb-3 chinese-text">账户注册</h2>
+                <p class="text-outline leading-relaxed chinese-text">用户需年满 18 周岁方可注册账户。您有责任保管好自己的登录凭证，对账户下的所有活动负责。如发现账户被盗用，请立即联系我们。</p>
+            </div>
+            <div class="bg-surface-container rounded-xl p-6">
+                <h2 class="text-xl font-bold mb-3 chinese-text">商品购买</h2>
+                <p class="text-outline leading-relaxed chinese-text">所有商品价格以页面显示为准，我们保留调整价格的权利。订单提交并付款成功后，买卖合同即成立。库存情况以实际为准，缺货订单将全额退款。</p>
+            </div>
+            <div class="bg-surface-container rounded-xl p-6">
+                <h2 class="text-xl font-bold mb-3 chinese-text">知识产权</h2>
+                <p class="text-outline leading-relaxed chinese-text">网站上的所有内容（包括文字、图片、商标）均受版权保护。未经授权，禁止复制、转载或用于商业用途。</p>
+            </div>
+            <div class="bg-surface-container rounded-xl p-6">
+                <h2 class="text-xl font-bold mb-3 chinese-text">责任限制</h2>
+                <p class="text-outline leading-relaxed chinese-text">在法律允许的最大范围内，我们对因使用本平台服务导致的任何间接、附带损失不承担责任。</p>
+            </div>
+        </div>
+
+        <div class="mt-12 text-center">
+            <a href="/privacy" class="text-primary font-semibold hover:underline">查看隐私政策 →</a>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/common :: footer}"></footer>
+
+<script>
+document.getElementById('global-search')?.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        const keyword = e.target.value.trim();
+        if (keyword) window.location.href = '/products?keyword=' + encodeURIComponent(keyword);
+    }
+});
+</script>
+
+</body>
+</html>

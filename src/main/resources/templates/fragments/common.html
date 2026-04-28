@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head (title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title} + ' - The Precision Merchant'">The Precision Merchant</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.font.im/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.font.im/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary-fixed": "#1a1c1e",
+              "inverse-on-surface": "#f0f0fd",
+              "surface-variant": "#e1e1ef",
+              "tertiary-container": "#c13301",
+              "primary-fixed": "#dce1ff",
+              "primary-fixed-dim": "#b6c4ff",
+              "on-background": "#191b25",
+              "on-tertiary": "#ffffff",
+              "on-tertiary-fixed-variant": "#872100",
+              "on-primary": "#ffffff",
+              "inverse-primary": "#b6c4ff",
+              "on-error": "#ffffff",
+              "surface-container-lowest": "#ffffff",
+              "surface-container-low": "#f3f2ff",
+              "outline-variant": "#c3c5d9",
+              "primary": "#0041c8",
+              "secondary-fixed": "#e2e2e5",
+              "tertiary-fixed": "#ffdbd1",
+              "inverse-surface": "#2e303a",
+              "surface-container-highest": "#e1e1ef",
+              "primary-container": "#0055ff",
+              "secondary": "#5d5e61",
+              "on-secondary-container": "#636467",
+              "on-surface": "#191b25",
+              "on-secondary-fixed-variant": "#454749",
+              "surface-tint": "#004dea",
+              "surface-container-high": "#e7e7f5",
+              "secondary-container": "#e2e2e5",
+              "secondary-fixed-dim": "#c6c6c9",
+              "on-secondary": "#ffffff",
+              "on-surface-variant": "#434656",
+              "on-error-container": "#93000a",
+              "tertiary": "#972500",
+              "outline": "#737688",
+              "error-container": "#ffdad6",
+              "surface-bright": "#faf8ff",
+              "surface": "#faf8ff",
+              "on-tertiary-fixed": "#3b0900",
+              "surface-container": "#ededfb",
+              "tertiary-fixed-dim": "#ffb5a0",
+              "surface-dim": "#d9d9e6",
+              "error": "#ba1a1a",
+              "on-primary-fixed-variant": "#0039b3",
+              "on-primary-container": "#e3e6ff",
+              "on-tertiary-container": "#ffe1d9",
+              "background": "#faf8ff",
+              "on-primary-fixed": "#001551"
+            },
+            borderRadius: {
+              DEFAULT: "0.125rem",
+              lg: "0.25rem",
+              xl: "0.5rem",
+              full: "0.75rem"
+            },
+            fontFamily: {
+              headline: ["Plus Jakarta Sans", "Inter"],
+              body: ["Inter"],
+              label: ["Inter"]
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        vertical-align: middle;
+      }
+      body { font-family: 'Inter', sans-serif; }
+      h1, h2, h3, .font-headline { font-family: 'Plus Jakarta Sans', sans-serif; }
+      .chinese-text { line-height: 1.65; }
+      /* 导航栏当前页面高亮 */
+      .nav-link.active {
+        color: #0041c8;
+        font-weight: 600;
+        position: relative;
+      }
+      .nav-link.active::after {
+        content: '';
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #0041c8;
+        border-radius: 1px;
+      }
+    </style>
+</head>
+<body>
+
+<!-- 公共导航栏 -->
+<header th:fragment="header" class="fixed top-0 w-full z-50 bg-[#faf8ff]/80 backdrop-blur-xl transition-colors">
+    <div class="flex justify-between items-center px-6 lg:px-12 py-4 w-full max-w-screen-2xl mx-auto">
+        <div class="flex items-center gap-12">
+            <a class="text-2xl font-bold tracking-tighter text-blue-700" href="/">The Precision Merchant</a>
+            <nav class="hidden lg:flex items-center gap-8" id="main-nav">
+                <a class="nav-link font-plus-jakarta-sans tracking-tight text-slate-600 hover:text-blue-700 transition-all" href="/products">全部商品</a>
+                <a class="nav-link font-plus-jakarta-sans tracking-tight text-slate-600 hover:text-blue-700 transition-all" href="/products?sort=new">新品上架</a>
+                <a class="nav-link font-plus-jakarta-sans tracking-tight text-slate-600 hover:text-blue-700 transition-all" href="/about">品牌故事</a>
+                <a class="nav-link font-plus-jakarta-sans tracking-tight text-slate-600 hover:text-blue-700 transition-all" href="/gift-guide">礼品指南</a>
+            </nav>
+        </div>
+        <div class="flex items-center gap-4">
+            <!-- 搜索框 -->
+            <div class="relative hidden md:block">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm">search</span>
+                <input type="text" id="global-search" placeholder="搜索精品..."
+                       class="bg-surface-container-high border-none border-b-2 border-outline-variant focus:border-primary focus:ring-0 text-sm py-2 pl-10 pr-4 w-48 lg:w-64 rounded-t-lg transition-all"/>
+            </div>
+            <!-- 用户菜单 -->
+            <div class="flex items-center gap-2">
+                <!-- 未登录状态：显示登录按钮 -->
+                <a sec:authorize="!isAuthenticated()" href="/login" id="nav-login-btn" class="p-2 hover:bg-slate-100/50 rounded-full transition-colors">
+                    <span class="material-symbols-outlined text-on-surface">person</span>
+                </a>
+                <!-- 已登录状态：显示用户信息和下拉菜单 -->
+                <div sec:authorize="isAuthenticated()" class="relative group">
+                    <button class="flex items-center gap-2 p-1 pr-3 hover:bg-slate-100/50 rounded-full transition-colors">
+                        <span class="material-symbols-outlined text-on-surface">person</span>
+                        <span sec:authentication="name" class="text-sm font-medium text-on-surface hidden lg:block max-w-[80px] truncate">用户</span>
+                    </button>
+                    <!-- 下拉菜单 -->
+                    <div class="absolute right-0 top-full mt-2 w-48 bg-surface-container rounded-xl shadow-lg border border-outline-variant opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50">
+                        <a href="/profile" class="flex items-center gap-3 px-4 py-3 hover:bg-surface-container-high transition-colors first:rounded-t-xl">
+                            <span class="material-symbols-outlined text-sm">person</span>
+                            <span class="text-sm">个人中心</span>
+                        </a>
+                        <a href="/profile/settings" class="flex items-center gap-3 px-4 py-3 hover:bg-surface-container-high transition-colors">
+                            <span class="material-symbols-outlined text-sm">settings</span>
+                            <span class="text-sm">账户设置</span>
+                        </a>
+                        <a href="/orders" class="flex items-center gap-3 px-4 py-3 hover:bg-surface-container-high transition-colors">
+                            <span class="material-symbols-outlined text-sm">shopping_bag</span>
+                            <span class="text-sm">我的订单</span>
+                        </a>
+                        <a href="/wishlist" class="flex items-center gap-3 px-4 py-3 hover:bg-surface-container-high transition-colors">
+                            <span class="material-symbols-outlined text-sm">favorite</span>
+                            <span class="text-sm">心愿清单</span>
+                        </a>
+                        <div class="border-t border-outline-variant mx-2"></div>
+                        <form th:action="@{/logout}" method="post" class="block">
+                            <!-- CSRF Token for Spring Security logout -->
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                            <button type="submit" class="flex items-center gap-3 px-4 py-3 w-full text-left hover:bg-surface-container-high transition-colors text-error rounded-b-xl">
+                                <span class="material-symbols-outlined text-sm">logout</span>
+                                <span class="text-sm">退出登录</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                <a href="/cart" class="p-2 hover:bg-slate-100/50 rounded-full transition-colors relative">
+                    <span class="material-symbols-outlined text-on-surface">shopping_bag</span>
+                    <span id="cart-count" class="absolute top-1 right-1 w-2 h-2 bg-primary rounded-full hidden"></span>
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- 公共页脚 -->
+<footer th:fragment="footer" class="bg-surface-container-low border-t border-outline-variant mt-20">
+    <div class="max-w-screen-2xl mx-auto px-6 lg:px-12 py-16">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+            <!-- 品牌信息 -->
+            <div class="md:col-span-1">
+                <h3 class="text-xl font-bold tracking-tighter text-blue-700 mb-4">The Precision Merchant</h3>
+                <p class="text-sm text-outline chinese-text">致力于把全球好物带给每一位用户，让品质生活触手可及。</p>
+            </div>
+            <!-- 购物指南 -->
+            <div>
+                <h4 class="font-semibold text-on-surface mb-4">购物指南</h4>
+                <ul class="space-y-2 text-sm text-outline">
+                    <li><a href="/products" class="hover:text-primary transition-colors">全部商品</a></li>
+                    <li><a href="/gift-guide" class="hover:text-primary transition-colors">礼品指南</a></li>
+                    <li><a href="/shipping" class="hover:text-primary transition-colors">配送政策</a></li>
+                    <li><a href="/returns" class="hover:text-primary transition-colors">退换保障</a></li>
+                </ul>
+            </div>
+            <!-- 关于我们 -->
+            <div>
+                <h4 class="font-semibold text-on-surface mb-4">关于我们</h4>
+                <ul class="space-y-2 text-sm text-outline">
+                    <li><a href="/about" class="hover:text-primary transition-colors">品牌故事</a></li>
+                    <li><a href="/sustainability" class="hover:text-primary transition-colors">可持续发展</a></li>
+                    <li><a href="/contact" class="hover:text-primary transition-colors">联系我们</a></li>
+                    <li><a href="/faq" class="hover:text-primary transition-colors">常见问题</a></li>
+                </ul>
+            </div>
+            <!-- 法律条款 -->
+            <div>
+                <h4 class="font-semibold text-on-surface mb-4">法律条款</h4>
+                <ul class="space-y-2 text-sm text-outline">
+                    <li><a href="/privacy" class="hover:text-primary transition-colors">隐私政策</a></li>
+                    <li><a href="/terms" class="hover:text-primary transition-colors">服务条款</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-outline-variant mt-12 pt-8 text-center text-sm text-outline">
+            &copy; 2024 The Precision Merchant. 保留所有权利。
+        </div>
+    </div>
+</footer>
+
+<script>
+    // 导航栏当前页面高亮
+    (function highlightNav() {
+        const path = window.location.pathname;
+        const links = document.querySelectorAll('#main-nav .nav-link');
+        links.forEach(link => {
+            const href = link.getAttribute('href');
+            // 首页特殊处理
+            if (path === '/' && href === '/products') return;
+            // 商品详情页也归到"全部商品"
+            if (path.startsWith('/products') && href === '/products') {
+                link.classList.add('active');
+                return;
+            }
+            // 其他页面精确匹配
+            if (path === href) {
+                link.classList.add('active');
+            }
+        });
+    })();
+</script>
+</body>
+</html>

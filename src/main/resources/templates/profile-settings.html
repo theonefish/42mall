@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head('账户设置')}"></head>
+<body class="bg-background text-on-background antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+
+<header th:replace="~{fragments/common :: header}"></header>
+
+<main class="pt-24 min-h-screen">
+    <section class="max-w-4xl mx-auto px-6 py-16">
+        <h1 class="text-4xl font-extrabold tracking-tighter mb-4 chinese-text">账户设置</h1>
+        <p class="text-outline text-lg mb-12 chinese-text">管理您的个人资料、安全与通知偏好。</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- 侧边导航 -->
+            <div class="md:col-span-1">
+                <nav class="space-y-2">
+                    <a href="/profile" class="block px-4 py-3 rounded-lg hover:bg-surface-container transition-colors">个人中心</a>
+                    <a href="/profile/settings" class="block px-4 py-3 rounded-lg bg-surface-container font-semibold">账户设置</a>
+                    <a href="/orders" class="block px-4 py-3 rounded-lg hover:bg-surface-container transition-colors">我的订单</a>
+                    <a href="/wishlist" class="block px-4 py-3 rounded-lg hover:bg-surface-container transition-colors">心愿清单</a>
+                </nav>
+            </div>
+
+            <!-- 设置内容 -->
+            <div class="md:col-span-2 space-y-6">
+                <div class="bg-surface-container rounded-xl p-6">
+                    <h2 class="text-xl font-bold mb-4">个人资料</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-1">用户名</label>
+                            <input type="text" class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-2" value="user" readonly>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1">邮箱</label>
+                            <input type="email" class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-2" placeholder="your@email.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1">手机号</label>
+                            <input type="tel" class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-2" placeholder="13800138000">
+                        </div>
+                        <button class="bg-primary text-on-primary px-6 py-2 rounded-md font-semibold hover:bg-primary-container transition-colors">保存修改</button>
+                    </div>
+                </div>
+
+                <div class="bg-surface-container rounded-xl p-6">
+                    <h2 class="text-xl font-bold mb-4">安全设置</h2>
+                    <div class="space-y-3">
+                        <a href="#" class="flex justify-between items-center py-3 border-b border-outline-variant/50 hover:text-primary transition-colors">
+                            <span>修改密码</span>
+                            <span class="material-symbols-outlined">chevron_right</span>
+                        </a>
+                        <a href="#" class="flex justify-between items-center py-3 hover:text-primary transition-colors">
+                            <span>绑定手机号</span>
+                            <span class="material-symbols-outlined">chevron_right</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/common :: footer}"></footer>
+
+<script>
+document.getElementById('global-search')?.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        const keyword = e.target.value.trim();
+        if (keyword) window.location.href = '/products?keyword=' + encodeURIComponent(keyword);
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html class="light" lang="zh-CN">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>个人中心 - The Precision Merchant</title>
+    <link href="https://fonts.font.im" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.font.im" rel="preconnect"/>
+<link href="https://fonts.font.im/css2?family=Inter:wght@300;400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.font.im/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed": "#1a1c1e",
+                    "inverse-on-surface": "#f0f0fd",
+                    "surface-variant": "#e1e1ef",
+                    "tertiary-container": "#c13301",
+                    "primary-fixed": "#dce1ff",
+                    "primary-fixed-dim": "#b6c4ff",
+                    "on-background": "#191b25",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#872100",
+                    "on-primary": "#ffffff",
+                    "inverse-primary": "#b6c4ff",
+                    "on-error": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#f3f2ff",
+                    "outline-variant": "#c3c5d9",
+                    "primary": "#0041c8",
+                    "secondary-fixed": "#e2e2e5",
+                    "tertiary-fixed": "#ffdbd1",
+                    "inverse-surface": "#2e303a",
+                    "surface-container-highest": "#e1e1ef",
+                    "primary-container": "#0055ff",
+                    "secondary": "#5d5e61",
+                    "on-secondary-container": "#636467",
+                    "on-surface": "#191b25",
+                    "on-secondary-fixed-variant": "#454749",
+                    "surface-tint": "#004dea",
+                    "surface-container-high": "#e7e7f5",
+                    "secondary-container": "#e2e2e5",
+                    "secondary-fixed-dim": "#c6c6c9",
+                    "on-secondary": "#ffffff",
+                    "on-surface-variant": "#434656",
+                    "on-error-container": "#93000a",
+                    "tertiary": "#972500",
+                    "outline": "#737688",
+                    "error-container": "#ffdad6",
+                    "surface-bright": "#faf8ff",
+                    "surface": "#faf8ff",
+                    "on-tertiary-fixed": "#3b0900",
+                    "surface-container": "#ededfb",
+                    "tertiary-fixed-dim": "#ffb5a0",
+                    "surface-dim": "#d9d9e6",
+                    "error": "#ba1a1a",
+                    "on-primary-fixed-variant": "#0039b3",
+                    "on-primary-container": "#e3e6ff",
+                    "on-tertiary-container": "#ffe1d9",
+                    "background": "#faf8ff",
+                    "on-primary-fixed": "#001551"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .font-headline { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .chinese-text { line-height: 1.65; }
+        .loading { opacity: 0.5; pointer-events: none; }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<header class="fixed top-0 w-full z-50 bg-[#faf8ff]/80 backdrop-blur-xl transition-colors no-border tonal-stacking surface-container-low">
+    <div class="flex justify-between items-center px-12 py-4 w-full max-w-screen-2xl mx-auto">
+        <div class="flex items-center gap-12">
+            <a class="text-2xl font-bold tracking-tighter text-blue-700" href="/">The Precision Merchant</a>
+            <nav class="hidden lg:flex items-center gap-8">
+                <a class="font-plus-jakarta-sans tracking-tight text-slate-600 hover:text-blue-700 transition-all" href="/products">系列收藏</a>
+                <a class="font-plus-jakarta-sans tracking-tight text-slate-600 hover:text-blue-700 transition-all" href="/products?sort=new">新品上市</a>
+                <a class="font-plus-jakarta-sans tracking-tight text-slate-600 hover:text-blue-700 transition-all" href="/products?category=classic">档案馆</a>
+                <a class="font-plus-jakarta-sans tracking-tight text-slate-600 hover:text-blue-700 transition-all" href="/about">社论</a>
+            </nav>
+        </div>
+        <div class="flex items-center gap-6">
+            <div class="relative hidden md:block">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm">search</span>
+                <input type="text" class="bg-surface-container-high border-none border-b-2 border-outline-variant focus:border-primary focus:ring-0 text-sm py-2 pl-10 pr-4 w-64 rounded-t-lg transition-all" placeholder="搜索精品..."/>
+            </div>
+            <a href="/profile" class="p-2 hover:bg-slate-100/50 rounded-full transition-colors scale-95 active:opacity-80">
+                <span class="material-symbols-outlined text-on-surface">person</span>
+            </a>
+            <a href="/cart" class="p-2 hover:bg-slate-100/50 rounded-full transition-colors scale-95 active:opacity-80 relative">
+                <span class="material-symbols-outlined text-on-surface">shopping_bag</span>
+                <span class="absolute top-1 right-1 w-2 h-2 bg-primary rounded-full"></span>
+            </a>
+        </div>
+    </div>
+</header>
+
+<main class="pt-24 min-h-screen">
+    <section class="px-12 py-12 mb-20">
+        <div class="max-w-7xl mx-auto">
+            <h1 class="text-5xl font-extrabold tracking-tighter text-on-background mb-4 chinese-text">个人中心</h1>
+            <p class="text-on-surface-variant text-lg">管理您的账户信息与订单</p>
+        </div>
+    </section>
+
+    <section class="px-12 mb-20">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <div class="lg:col-span-3">
+                    <div class="flex flex-col items-center lg:items-start space-y-8 mb-8">
+                        <div class="w-24 h-24 rounded-full overflow-hidden bg-surface-container-high border-2 border-primary-fixed">
+                            <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTX0ozt80FbtRhoQAb8xfd-DfycTWccyBBjeIHvMJSfhvThS_QHm9Z4VqXZ9BTx0Id5Wdh0YW3JIzm_Zn_6uLkJOnVQmLPrPjYbwcfRza0H7DGchi2KfVNUO4P0dD9uf05mUlkdFUbvy-CiP0xoI5MkCBzX9ym_DSz37IF8jZl646gX7o4GjEdS_6GEx9zcq2Bb4Al-mMW2kHM-hj_wmQBNe2w4SMpr2wtQyvnnWsg40zB0nyolhuVaBPtnAPolSJh9w3NKgrQqxd1"/>
+                        </div>
+                        <div class="text-center lg:text-left">
+                            <h2 class="font-headline text-xl font-bold tracking-tight chinese-text">陈精工</h2>
+                            <p class="text-on-surface-variant text-sm chinese-text">高级会员</p>
+                        </div>
+                    </div>
+                    
+                    <nav class="flex flex-col gap-2">
+                        <a class="flex items-center gap-3 px-4 py-3 bg-surface-container-low text-primary font-semibold rounded-lg transition-all chinese-text" href="/profile">
+                            <span class="material-symbols-outlined" data-icon="person">person</span>
+                            <span>个人资料</span>
+                        </a>
+                        <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-all rounded-lg chinese-text" href="/orders">
+                            <span class="material-symbols-outlined" data-icon="package_2">package_2</span>
+                            <span>我的订单</span>
+                        </a>
+                        <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-all rounded-lg chinese-text" href="/wishlist">
+                            <span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+                            <span>心愿清单</span>
+                        </a>
+                        <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-all rounded-lg chinese-text" href="/profile/settings">
+                            <span class="material-symbols-outlined" data-icon="settings">settings</span>
+                            <span>账户设置</span>
+                        </a>
+                        <div class="pt-6 mt-6 border-t border-outline-variant/20">
+                            <a class="flex items-center gap-3 px-4 py-3 text-error hover:bg-error-container/20 transition-all rounded-lg chinese-text" href="/login">
+                                <span class="material-symbols-outlined" data-icon="logout">logout</span>
+                                <span>退出登录</span>
+                            </a>
+                        </div>
+                    </nav>
+                </div>
+                
+                <div class="lg:col-span-9 space-y-12">
+                    <section class="bg-surface-container-lowest p-8 rounded-xl">
+                        <div class="flex justify-between items-end mb-8">
+                            <div>
+                                <h3 class="font-headline text-2xl font-bold tracking-tight text-on-surface chinese-text">个人信息</h3>
+                                <p class="text-on-surface-variant text-sm mt-1 chinese-text">管理您的个人基本信息与账户安全</p>
+                            </div>
+                            <button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-semibold hover:bg-primary-container transition-all chinese-text">
+                                保存更改
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
+                            <div class="flex flex-col">
+                                <label class="text-xs font-bold uppercase tracking-widest text-outline mb-2 chinese-text">姓名</label>
+                                <input class="bg-surface-container-high border-b-2 border-outline-variant px-0 py-3 text-on-surface transition-all" type="text" value="陈精工"/>
+                            </div>
+                            <div class="flex flex-col">
+                                <label class="text-xs font-bold uppercase tracking-widest text-outline mb-2 chinese-text">电子邮箱</label>
+                                <input class="bg-surface-container-high border-b-2 border-outline-variant px-0 py-3 text-on-surface transition-all" type="email" value="chen.jinggong@example.com"/>
+                            </div>
+                            <div class="flex flex-col">
+                                <label class="text-xs font-bold uppercase tracking-widest text-outline mb-2 chinese-text">手机号码</label>
+                                <input class="bg-surface-container-high border-b-2 border-outline-variant px-0 py-3 text-on-surface transition-all" type="tel" value="+86 138 0000 0000"/>
+                            </div>
+                            <div class="flex flex-col">
+                                <label class="text-xs font-bold uppercase tracking-widest text-outline mb-2 chinese-text">首选语言</label>
+                                <select class="bg-surface-container-high border-b-2 border-outline-variant px-0 py-3 text-on-surface appearance-none focus:ring-0 border-t-0 border-l-0 border-r-0">
+                                    <option>简体中文</option>
+                                    <option>English</option>
+                                    <option>日本語</option>
+                                </select>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <section>
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="font-headline text-2xl font-bold tracking-tight text-on-surface chinese-text">最近订单</h3>
+                            <a class="text-primary font-semibold hover:underline flex items-center gap-2 chinese-text" href="/orders">
+                                查看全部订单 <span class="material-symbols-outlined text-sm">chevron_right</span>
+                            </a>
+                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                            <div class="lg:col-span-2 bg-surface-container-lowest p-6 rounded-xl flex flex-col md:flex-row gap-6 relative overflow-hidden group">
+                                <div class="absolute top-4 right-4 bg-primary/10 text-primary px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider chinese-text">
+                                    已发货
+                                </div>
+                                <div class="w-full md:w-40 h-40 rounded-lg overflow-hidden shrink-0">
+                                    <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnx26Vl_7eTZz4rTP6y0Beq4-O3OetIJrTWgTzgs0FnVKIZ_VVHX6xOvKhTenxAgSVgANqMtaaD9xwVbt_3qhGlCRORjnbS5YjWTTGfZsLMt-NP824pFH3mZ063YFankuk2pViYFVb1Iqz104b2iPSX7qvo8MJtsZM_b-z5u5EydaZ2a5bu0jaXY70b13471qU9sQVLmXEIllZlBbYNOB0eLyC1vl8f4mTjpqRhgvYrATdKkLv_Q1R1daENY7p5CQsbH1ItThO46Z4"/>
+                                </div>
+                                <div class="flex flex-col justify-between py-2">
+                                    <div>
+                                        <span class="text-outline text-xs font-bold tracking-widest mb-1 block chinese-text">订单号 #PM-29481</span>
+                                        <h4 class="font-headline text-lg font-bold mb-2 chinese-text">精密系列 - 钛金属极简腕表</h4>
+                                        <p class="text-on-surface-variant text-sm line-clamp-2 chinese-text">专为追求极致准确与工艺美学的专业人士设计，采用瑞士原装机芯。</p>
+                                    </div>
+                                    <div class="flex items-center justify-between mt-4 md:mt-0">
+                                        <span class="font-headline text-xl font-bold text-primary chinese-text">¥4,800.00</span>
+                                        <button class="text-primary bg-primary/10 px-4 py-2 rounded-lg text-sm font-semibold chinese-text">查看物流</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-surface-container-lowest p-6 rounded-xl flex flex-col relative">
+                                <div class="absolute top-4 right-4 bg-tertiary-fixed text-on-tertiary-fixed-variant px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider chinese-text">
+                                    待支付
+                                </div>
+                                <div class="w-full h-32 rounded-lg overflow-hidden mb-4">
+                                    <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_q7KMHTUOD40-ZsUGFscnRcmAXxSqVqxFS-M511Rq0P3ddA8muq_7YktpmtsD0a3Gkjc1zq1NRCv-VTRpbf3fO2CBld5eaNrX-e8dri6UW458xfSUzpFNAjPcITuSU1YYU9jUuyJRVFW-39oNSs5Fh05P-U62F6jV8WTBRWYVlkk-2Qkont6XWQr7LYKoSdKaJ0ghY9vzsMKFds2xFXBfCJg04wggxE8soKcDZs4u0PNIdQrBG8NjSZV0pkFWwu6wKglvXYlLD80A"/>
+                                </div>
+                                <div>
+                                    <span class="text-outline text-xs font-bold tracking-widest mb-1 block chinese-text">订单号 #PM-30112</span>
+                                    <h4 class="font-headline font-bold mb-4 chinese-text">主动降噪工作室级耳机</h4>
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-headline font-bold text-primary chinese-text">¥2,350.00</span>
+                                        <button class="bg-primary text-on-primary px-4 py-2 rounded-lg text-sm font-semibold chinese-text">立即支付</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-surface-container-high p-6 rounded-xl flex items-center gap-4 lg:col-span-3">
+                                <div class="w-16 h-16 rounded-full bg-surface-container-lowest flex items-center justify-center shrink-0">
+                                    <span class="material-symbols-outlined text-primary text-3xl" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h4 class="font-headline font-bold chinese-text">订单已送达：皮革公文包 - 深棕色</h4>
+                                            <p class="text-on-surface-variant text-sm chinese-text">您的包裹已于 2024年3月12日 由顺丰速运签收。</p>
+                                        </div>
+                                        <button class="text-primary text-sm font-bold chinese-text">再次购买</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <section class="bg-primary-container/10 p-8 rounded-xl flex items-start gap-6 border-l-4 border-primary">
+                        <span class="material-symbols-outlined text-primary text-3xl" data-icon="verified_user">verified_user</span>
+                        <div>
+                            <h4 class="font-headline font-bold text-primary mb-2 chinese-text">账户安全提示</h4>
+                            <p class="text-on-surface-variant text-sm leading-relaxed chinese-text">
+                                为了保障您的账户安全，建议您定期更换登录密码，并开启双重身份验证 (2FA)。如果您发现任何异常登录活动，请立即联系我们的客服支持中心。
+                            </p>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="w-full py-16 mt-20 bg-[#f3f2ff] no-border bg-shift-tonal">
+    <div class="max-w-7xl mx-auto px-12 grid grid-cols-1 md:grid-cols-4 gap-12">
+        <div class="col-span-1 md:col-span-1">
+            <a class="text-lg font-bold text-blue-700 block mb-6" href="/">The Precision Merchant</a>
+            <p class="text-slate-500 text-sm leading-relaxed mb-6 chinese-text">
+                致力于将建筑学的严谨与艺术的感性带入日常生活。每一件单品，皆是精密策划。
+            </p>
+            <div class="flex gap-4">
+                <a class="w-8 h-8 flex items-center justify-center rounded-full bg-slate-200 hover:bg-primary hover:text-white transition-colors" href="#">
+                    <span class="material-symbols-outlined text-sm">share</span>
+                </a>
+                <a class="w-8 h-8 flex items-center justify-center rounded-full bg-slate-200 hover:bg-primary hover:text-white transition-colors" href="#">
+                    <span class="material-symbols-outlined text-sm">camera_alt</span>
+                </a>
+            </div>
+        </div>
+        <div>
+            <h4 class="font-bold text-on-background mb-6 chinese-text">选购中心</h4>
+            <ul class="space-y-4">
+                <li><a class="text-slate-500 hover:text-blue-700 transition-all text-sm chinese-text" href="/products?sort=new">最新到货</a></li>
+                <li><a class="text-slate-500 hover:text-blue-700 transition-all text-sm chinese-text" href="/products?sort=designer">设计师联名</a></li>
+                <li><a class="text-slate-500 hover:text-blue-700 transition-all text-sm chinese-text" href="/products?category=classic">永恒经典</a></li>
+                <li><a class="text-slate-500 hover:text-blue-700 transition-all text-sm chinese-text" href="/products?category=gift">礼品指南</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="font-bold text-on-background mb-6 chinese-text">客户支持</h4>
+            <ul class="space-y-4">
+                <li><a class="text-slate-500 hover:text-blue-700 transition-all text-sm chinese-text" href="/faq#shipping">配送政策</a></li>
+                <li><a class="text-slate-500 hover:text-blue-700 transition-all text-sm chinese-text" href="/faq#returns">退换保障</a></li>
+                <li><a class="text-slate-500 hover:text-blue-700 transition-all text-sm chinese-text" href="/terms">可持续发展</a></li>
+                <li><a class="text-slate-500 hover:text-blue-700 transition-all text-sm chinese-text" href="/contact">联系我们</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="font-bold text-on-background mb-6 chinese-text">品牌资讯</h4>
+            <ul class="space-y-4">
+                <li><a class="text-slate-500 hover:text-blue-700 transition-all text-sm chinese-text" href="/about">我们的故事</a></li>
+                <li><a class="text-slate-500 hover:text-blue-700 transition-all text-sm chinese-text" href="/terms#sustainability">可持续发展</a></li>
+                <li><a class="text-slate-500 hover:text-blue-700 transition-all text-sm chinese-text" href="/about#media">媒体采访</a></li>
+            </ul>
+        </div>
+    </div>
+        <div class="max-w-7xl mx-auto px-12 mt-16 pt-8 border-t border-slate-200">
+            <p class="text-xs text-slate-500">© 2024 The Precision Merchant. All Rights Reserved. 沪ICP备20240001号</p>
+        </div>
+    </footer>
+    
+    <script>
+        let currentUser = null;
+        
+        async function loadUserProfile() {
+            try {
+                const response = await fetch('/api/users/profile');
+                const data = await response.json();
+                
+                if (data.success) {
+                    currentUser = data.data;
+                    renderUserProfile(currentUser);
+                } else {
+                    window.location.href = '/login';
+                }
+            } catch (error) {
+                console.error('加载用户信息失败:', error);
+                window.location.href = '/login';
+            }
+        }
+        
+        function renderUserProfile(user) {
+            document.querySelector('.text-center h2').textContent = user.username || '用户';
+            document.querySelector('.text-center p').textContent = '高级会员';
+            
+            document.querySelector('input[type="text"]').value = user.username || '';
+            document.querySelector('input[type="email"]').value = user.email || '';
+            document.querySelector('input[type="tel"]').value = user.phone || '';
+        }
+        
+        async function loadUserOrders() {
+            try {
+                const response = await fetch('/api/orders');
+                const data = await response.json();
+                
+                if (data.success) {
+                    renderUserOrders(data.data.content);
+                }
+            } catch (error) {
+                console.error('加载订单列表失败:', error);
+            }
+        }
+        
+        function renderUserOrders(orders) {
+            const ordersContainer = document.querySelector('#ordersGrid');
+            if (!ordersContainer || !orders || orders.length === 0) return;
+            
+            ordersContainer.innerHTML = orders.map(order => `
+                <div class="bg-surface-container-lowest p-6 rounded-xl flex flex-col md:flex-row gap-6 relative overflow-hidden group">
+                    <div class="absolute top-4 right-4 bg-${getOrderStatusColor(order.status)}/10 text-${getOrderStatusColor(order.status)} px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider chinese-text">
+                        ${getOrderStatusText(order.status)}
+                    </div>
+                    <div class="w-full md:w-40 h-40 rounded-lg overflow-hidden shrink-0">
+                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="${order.productImageUrl || '/images/earphones.svg'}" onerror="this.onerror=null;this.src='/images/earphones.svg';"/>
+                    </div>
+                    <div class="flex flex-col justify-between py-2">
+                        <div>
+                            <span class="text-outline text-xs font-bold tracking-widest mb-1 block chinese-text">订单号 #${order.orderNumber}</span>
+                            <h4 class="font-headline text-lg font-bold mb-2 chinese-text">${order.productName || '商品名称'}</h4>
+                            <p class="text-on-surface-variant text-sm line-clamp-2 chinese-text">${order.productDescription || '商品描述'}</p>
+                        </div>
+                        <div class="flex items-center justify-between mt-4 md:mt-0">
+                            <span class="font-headline text-xl font-bold text-primary chinese-text">¥${(order.totalAmount || 0).toFixed(2)}</span>
+                            ${getOrderAction(order.status, order.id)}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function getOrderStatusColor(status) {
+            const colors = {
+                'PENDING': 'primary',
+                'CONFIRMED': 'primary',
+                'SHIPPED': 'tertiary',
+                'DELIVERED': 'secondary',
+                'CANCELLED': 'error'
+            };
+            return colors[status] || 'primary';
+        }
+        
+        function getOrderStatusText(status) {
+            const texts = {
+                'PENDING': '待支付',
+                'CONFIRMED': '已支付',
+                'SHIPPED': '已发货',
+                'DELIVERED': '已送达',
+                'CANCELLED': '已取消'
+            };
+            return texts[status] || '未知状态';
+        }
+        
+        function getOrderAction(status, orderId) {
+            const actions = {
+                'PENDING': '<button class="bg-primary text-on-primary px-4 py-2 rounded-lg text-sm font-semibold chinese-text">立即支付</button>',
+                'CONFIRMED': '<button class="text-primary bg-primary/10 px-4 py-2 rounded-lg text-sm font-semibold chinese-text">查看物流</button>',
+                'SHIPPED': '<button class="text-primary bg-primary/10 px-4 py-2 rounded-lg text-sm font-semibold chinese-text">查看物流</button>',
+                'DELIVERED': '<button class="text-primary text-sm font-bold chinese-text">再次购买</button>',
+                'CANCELLED': '<span class="text-error text-sm chinese-text">已取消</span>'
+            };
+            return actions[status] || '';
+        }
+        
+        async function updateProfile() {
+            if (!currentUser) {
+                alert('请先登录');
+                return;
+            }
+            
+            const profileData = {
+                email: document.querySelector('input[type="email"]').value,
+                phone: document.querySelector('input[type="tel"]').value
+            };
+            
+            try {
+                const response = await fetch('/api/users/profile', {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(profileData)
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert('更新成功');
+                } else {
+                    alert('更新失败: ' + data.message);
+                }
+            } catch (error) {
+                console.error('更新用户信息失败:', error);
+                alert('更新失败');
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            loadUserProfile();
+            loadUserOrders();
+            
+            document.querySelector('.flex.items-center.gap-3 button').addEventListener('click', updateProfile);
+        });
+    </script>
+</body>
+</html>

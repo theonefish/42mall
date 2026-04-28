@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Precision Merchant - 精致策展电商</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.font.im/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.font.im/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-secondary-fixed": "#1a1c1e",
+                "inverse-on-surface": "#f0f0fd",
+                "surface-variant": "#e1e1ef",
+                "tertiary-container": "#c13301",
+                "primary-fixed": "#dce1ff",
+                "primary-fixed-dim": "#b6c4ff",
+                "on-background": "#191b25",
+                "on-tertiary": "#ffffff",
+                "on-tertiary-fixed-variant": "#872100",
+                "on-primary": "#ffffff",
+                "inverse-primary": "#b6c4ff",
+                "on-error": "#ffffff",
+                "surface-container-lowest": "#ffffff",
+                "surface-container-low": "#f3f2ff",
+                "outline-variant": "#c3c5d9",
+                "primary": "#0041c8",
+                "secondary-fixed": "#e2e2e5",
+                "tertiary-fixed": "#ffdbd1",
+                "inverse-surface": "#2e303a",
+                "surface-container-highest": "#e1e1ef",
+                "primary-container": "#0055ff",
+                "secondary": "#5d5e61",
+                "on-secondary-container": "#636467",
+                "on-surface": "#191b25",
+                "on-secondary-fixed-variant": "#454749",
+                "surface-tint": "#004dea",
+                "surface-container-high": "#e7e7f5",
+                "secondary-container": "#e2e2e5",
+                "secondary-fixed-dim": "#c6c6c9",
+                "on-secondary": "#ffffff",
+                "on-surface-variant": "#434656",
+                "on-error-container": "#93000a",
+                "tertiary": "#972500",
+                "outline": "#737688",
+                "error-container": "#ffdad6",
+                "surface-bright": "#faf8ff",
+                "surface": "#faf8ff",
+                "on-tertiary-fixed": "#3b0900",
+                "surface-container": "#ededfb",
+                "tertiary-fixed-dim": "#ffb5a0",
+                "surface-dim": "#d9d9e6",
+                "error": "#ba1a1a",
+                "on-primary-fixed-variant": "#0039b3",
+                "on-primary-container": "#e3e6ff",
+                "on-tertiary-container": "#ffe1d9",
+                "background": "#faf8ff",
+                "on-primary-fixed": "#001551"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "fontFamily": {
+                "headline": ["Plus Jakarta Sans", "Inter"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .brand-font { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .chinese-text { line-height: 1.65; }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<header class="fixed top-0 w-full z-50 bg-[#faf8ff]/80 backdrop-blur-xl transition-colors no-border tonal-stacking surface-container-low">
+<div class="flex justify-between items-center px-12 py-4 w-full max-w-screen-2xl mx-auto">
+<div class="flex items-center gap-12">
+<a class="text-2xl font-bold tracking-tighter text-blue-700" href="/">The Precision Merchant</a>
+<nav class="hidden lg:flex items-center gap-8">
+<a class="font-plus-jakarta-sans tracking-tight text-blue-700 font-semibold border-b-2 border-blue-700 pb-1" href="/products">系列</a>
+<a class="font-plus-jakarta-sans tracking-tight text-slate-600 hover:text-blue-700 transition-all" href="/products?sort=new">新品上架</a>
+<a class="font-plus-jakarta-sans tracking-tight text-slate-600 hover:text-blue-700 transition-all" href="/products?category=classic">经典存档</a>
+<a class="font-plus-jakarta-sans tracking-tight text-slate-600 hover:text-blue-700 transition-all" href="/products?sort=featured">编辑精选</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm">search</span>
+<input class="bg-surface-container-high border-none border-b-2 border-outline-variant focus:border-primary focus:ring-0 text-sm py-2 pl-10 pr-4 w-64 rounded-t-lg transition-all" placeholder="搜索精品..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<a href="/login" class="p-2 hover:bg-slate-100/50 rounded-full transition-colors scale-95 active:opacity-80">
+<span class="material-symbols-outlined text-on-surface">person</span>
+</a>
+<a href="/cart" class="p-2 hover:bg-slate-100/50 rounded-full transition-colors scale-95 active:opacity-80 relative">
+<span class="material-symbols-outlined text-on-surface">shopping_bag</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-primary rounded-full"></span>
+</a>
+</div>
+</div>
+</div>
+</header>
+<main class="pt-24 min-h-screen">
+<section class="px-12 mb-20">
+<div class="relative h-[716px] rounded-xl overflow-hidden bg-surface-container group">
+<img alt="" class="w-full h-full object-cover" data-alt="High-end architectural interior with minimalist furniture, cinematic lighting, and soft shadows, professional photography style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9bWriaBGQOvepter7ogC9ZFZt1vzuiMyaB7vkQdviMFR8eP0z8AncjWl2_lD_cLnMtz5MQTO9wQXoW-LjInCfL3x5sPWCLnxTMyBWRemzrOGkXoegeMRlCxfQ7pdv009pz6PAAypPCyVRNY4RbzYfmSNbvH2z-157FPfI_5ApTQsBMiugGpa5NK0AbZr3exeNYmX07vdMfNAb3Ik8PTzeaSVtn7RdHEWfPnB-cmm-eEgeggTEGTrNjo2s6ZiYlOuAK1MNw9JtOX5y"/>
+<div class="absolute inset-0 bg-gradient-to-r from-on-background/60 to-transparent flex items-center px-20">
+<div class="max-w-2xl text-on-primary">
+<span class="inline-block px-3 py-1 bg-primary text-xs font-bold tracking-widest mb-6 rounded-sm uppercase">2024 夏季系列</span>
+<h1 class="text-6xl font-extrabold tracking-tighter mb-6 leading-tight chinese-text">重塑现代生活的<br/>建筑美学</h1>
+<p class="text-xl text-surface-variant font-light mb-10 max-w-lg leading-relaxed chinese-text">探索经过精密策划的家居艺术品，将结构主义逻辑融入您的私人空间。</p>
+<div class="flex gap-4">
+<a href="/products" class="bg-primary hover:bg-primary-container text-on-primary px-8 py-4 rounded-md font-semibold transition-transform active:scale-95 inline-block text-center">
+                                立即探索
+                            </a>
+<a href="#" class="bg-white/10 backdrop-blur-md border border-white/20 text-white px-8 py-4 rounded-md font-semibold hover:bg-white/20 transition-all inline-block text-center">
+                                查看手册
+                            </a>
+</div>
+</div>
+</div>
+<div class="absolute bottom-10 right-12 flex gap-2">
+<button class="w-12 h-1 bg-on-primary"></button>
+<button class="w-12 h-1 bg-on-primary/30 hover:bg-on-primary/60 transition-colors"></button>
+<button class="w-12 h-1 bg-on-primary/30 hover:bg-on-primary/60 transition-colors"></button>
+</div>
+</div>
+</section>
+<section class="px-12 mb-32">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 h-[500px]">
+<div class="md:col-span-8 relative rounded-xl overflow-hidden bg-surface-container-low group">
+<img alt="" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Close-up of high-quality brushed metal hardware on a designer cabinet, soft industrial lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBd030w8NUrVbsrCgSeLYKN21C6kKRZVPbhYu8xBuOh2wInGEdHGGRDX3R2roNls_AUVU2I2dPVc-huG8Map7i9EYVVyvDfsmPolD_OgGkAcNIWK53FeV1PxdKgcgJZWoRJTCYHsU3tkdiaIlPh6Nblc_gEegseqYBCR9oXuFYdFFbs6RVzv2EkW1cbbNiZTK6fEr2t_oR1mgArd8-az2kR1_gYpsLjt9t66cOaPyTYh6lKqdh3DXb9rn1uXaVCx3Kk3ZJi9Ku0YLdx"/>
+<div class="absolute inset-0 p-10 flex flex-col justify-end bg-gradient-to-t from-on-background/40 to-transparent">
+<h2 class="text-3xl font-bold text-white mb-2 chinese-text">精工之选</h2>
+<p class="text-white/80 max-w-xs mb-6 chinese-text">每一件作品都经过严格的工艺审核，确保卓越的结构强度与视觉张力。</p>
+<a class="text-white font-semibold flex items-center gap-2 group/link" href="/products">
+                            查看系列 <span class="material-symbols-outlined group-hover/link:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+<div class="md:col-span-4 relative rounded-xl overflow-hidden bg-surface-container-high group">
+<img alt="" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Abstract composition of geometric ceramic vases on a stone plinth, soft natural daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiqBx5jbVKIdQJ4DS0Ef-TV3XfKi0Kh_ByE3U3-mbhw1L2OaGxSWbWHTk_TFnjjtxvUXCPoR692sVSpMhLw9YMIYQ1pt3WG-jrAxxyXVy49ttGDjIQ8-ZTo2WPSJ_sPIhVwZxcj2J0IXixa-_n8QrnzfCDUwB8imJlfays-bAaU3YNOTJvlE5hnegtZSxJwlKytOayxSfBiDoS1ofmaXPBK5A12f9ENIG6WKUcQkVKDtLeE8DaDQRfSTUUcCavLky85CbZNs3utiuZ"/>
+<div class="absolute inset-0 p-10 flex flex-col justify-start">
+<span class="text-primary font-bold text-sm tracking-widest mb-2">新品上线</span>
+<h2 class="text-2xl font-bold text-on-background mb-4 chinese-text">有机几何系列</h2>
+<button class="w-fit text-primary border-b-2 border-primary pb-1 font-semibold hover:opacity-70 transition-opacity">
+                            预购
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="px-12 mb-32">
+<div class="flex justify-between items-end mb-12">
+<div>
+<h2 class="text-4xl font-extrabold tracking-tighter text-on-background mb-4 chinese-text">为您推荐</h2>
+<p class="text-outline chinese-text">基于您的审美偏好，为您挑选出的建筑感单品。</p>
+</div>
+<a class="text-primary font-semibold flex items-center gap-2 hover:underline underline-offset-8" href="/products">
+                    浏览全部商品 <span class="material-symbols-outlined">chevron_right</span>
+</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-16">
+<div class="group">
+<div class="relative aspect-[3/4] rounded-lg bg-surface-container overflow-hidden mb-6">
+<img alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Minimalist black desk lamp with thin articulating arm, professional studio lighting on white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmQjJomQN29w01YG8EYX16wapdVD0bO2blzWnzXQ_9raUeWvdd0wKPVpKPYYElcxAAeriK1SdDGXuUUrD8EMZLiFxTYTaw3LgXQvW2W9RlKl0YJ17zutiO1PvF3ybgNtiDY3R11kg2mpISQ8pvAPpw_v9OFiP6VQlp0qDPzIMXYsgs_x8mzMD-yb1fFZAdO4ozd7738FXFKZBkniESklTNfHusC-NE0cl0JotclbUjkhVnNQuD0ezbhv95vk6B9KsaJHxAQLylGh0F"/>
+<div class="absolute top-4 left-4">
+<span class="bg-white/90 backdrop-blur px-3 py-1 text-[10px] font-bold tracking-widest rounded-sm text-on-background">核心系列</span>
+</div>
+<button class="absolute bottom-4 right-4 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+<span class="material-symbols-outlined text-on-background">add_shopping_cart</span>
+</button>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-xs text-outline uppercase tracking-widest font-medium">照明设计</span>
+<h3 class="text-lg font-bold text-on-surface group-hover:text-primary transition-colors chinese-text">Axon 线型工作灯</h3>
+<div class="flex items-center gap-3 mt-2">
+<span class="text-xl font-bold text-primary">¥ 3,200</span>
+<span class="text-sm text-outline line-through">¥ 4,500</span>
+</div>
+</div>
+</div>
+<div class="group">
+<div class="relative aspect-[3/4] rounded-lg bg-surface-container overflow-hidden mb-6">
+<img alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Modern sculptural lounge chair in deep charcoal fabric, sharp angles, architectural silhouette" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBD5CZz055zv2Dl6hqI9cH1q9QVUzM7CXd6HkaXtxYWXUY3Lj8UdntXivs-1g1ySAJB4im8iWZTamClEt-geAfVU3BoN9f2ECIsyEAn6sfACzoFzVP1ctIX0CFcoUipHAmdEXTDxuGSX928ecWsZ5wghckhBmQwb3I_DJSQY4f9ci2q0d1tJFpKQi70ecfMmzp-wYtfp0xijOoSEOwea7iGu7DhUQd6h4X_-3z8bvL-jLwsKVjoXK1Ejgn8pPy8G5cg4t5iJt9rMxIj"/>
+<button class="absolute bottom-4 right-4 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+<span class="material-symbols-outlined text-on-background">add_shopping_cart</span>
+</button>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-xs text-outline uppercase tracking-widest font-medium">坐具系列</span>
+<h3 class="text-lg font-bold text-on-surface group-hover:text-primary transition-colors chinese-text">Mono 结构主义单人椅</h3>
+<div class="mt-2">
+<span class="text-xl font-bold text-primary">¥ 12,800</span>
+</div>
+</div>
+</div>
+<div class="group">
+<div class="relative aspect-[3/4] rounded-lg bg-surface-container overflow-hidden mb-6">
+<img alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Brushed aluminum shelf clock with visible mechanical components, industrial luxury aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsLZ_yqNpGXe_mCnxPx1n9aAfhksinxNvMfGMoAn3AdbDIemIG0RLIqL-8YwaOiUbwcj_K1li_aJvji89PBDNdG10vMYBPYHrPE-5Jwv-P12Rs2k1pxXYQTW005CpW5eTb1ofxAXhY5SCPaoVaODmhYIC75qKv_WChE8XdnTpWOpNl7wCvvoqddFwtSKmvS9McE7HwSp1mVqzcTp3cJ2chfK3rYA0sR9a2xc0w49TNcd2LTBialy3FdEZt9VgkyUggQLf6CTo1uWNI"/>
+<div class="absolute top-4 left-4">
+<span class="bg-tertiary text-on-tertiary px-3 py-1 text-[10px] font-bold tracking-widest rounded-sm">限量</span>
+</div>
+<button class="absolute bottom-4 right-4 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+<span class="material-symbols-outlined text-on-background">add_shopping_cart</span>
+</button>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-xs text-outline uppercase tracking-widest font-medium">精密配饰</span>
+<h3 class="text-lg font-bold text-on-surface group-hover:text-primary transition-colors chinese-text">Flux 机械座钟</h3>
+<div class="mt-2">
+<span class="text-xl font-bold text-primary">¥ 5,600</span>
+</div>
+</div>
+</div>
+<div class="group">
+<div class="relative aspect-[3/4] rounded-lg bg-surface-container overflow-hidden mb-6">
+<img alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Set of three textured concrete planters of varying sizes, brutalist design style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDF-t6mmKfeSELOHpyc6g-LfyjE60Llc8tGVLDJUi0wuNsxZFgom8w6Toxnm3kJsBRlUE-tRChGPDxir_HLVGDUbcrK5CVO0EgQhI5U-lk2E_0mIdRW3OUlX0jnFW5eJckwVZlN1G4Otl7e_9SFWBjrl5TgHcWcF4ejA7HQId1FtaDhEGlvd-KaKzx1oKEzgFJUGZqKTCZFb_74EP0TPUqcC8o89K95Z1eAbIdfHBpsJQbSS0gJ-nG2ixYdOKhaxJTxNaVDTreWbPjL"/>
+<button class="absolute bottom-4 right-4 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+<span class="material-symbols-outlined text-on-background">add_shopping_cart</span>
+</button>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-xs text-outline uppercase tracking-widest font-medium">景观陈设</span>
+<h3 class="text-lg font-bold text-on-surface group-hover:text-primary transition-colors chinese-text">Brut 混凝土花器组</h3>
+<div class="mt-2">
+<span class="text-xl font-bold text-primary">¥ 1,850</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="px-12 mb-32">
+<div class="bg-surface-container-low rounded-xl py-24 px-20 flex flex-col md:flex-row justify-between items-center gap-12">
+<div class="max-w-xl">
+<h2 class="text-4xl font-bold text-on-background mb-4 chinese-text tracking-tight">订阅我们的设计周报</h2>
+<p class="text-on-surface-variant leading-relaxed chinese-text">获取最新的系列发布、独家设计师访谈以及限时礼遇方案。加入 50,000+ 建筑美学爱好者。</p>
+</div>
+<div class="w-full max-w-md">
+<form class="flex flex-col gap-4">
+<div class="relative">
+<input class="w-full bg-surface-container-highest border-none border-b-2 border-outline-variant focus:border-primary focus:ring-0 py-4 px-6 rounded-t-lg transition-all text-on-background" placeholder="您的电子邮箱" type="email"/>
+</div>
+<button class="bg-on-background text-white py-4 px-8 rounded-md font-bold hover:bg-primary transition-colors chinese-text">
+                            立即订阅
+                        </button>
+</form>
+<p class="text-[10px] text-outline mt-4 text-center chinese-text">点击订阅即表示您同意我们的《隐私政策》。您可随时取消订阅。</p>
+</div>
+</div>
+</section>
+</main>
+<footer class="w-full py-16 mt-20 bg-[#f3f2ff] no-border bg-shift-tonal">
+<div class="max-w-7xl mx-auto px-12 grid grid-cols-1 md:grid-cols-4 gap-12">
+<div class="col-span-1 md:col-span-1">
+<a class="text-lg font-bold text-blue-700 block mb-6" href="/">The Precision Merchant</a>
+<p class="text-slate-500 text-sm leading-relaxed mb-6 chinese-text">
+                    致力于将建筑学的严谨与艺术的感性带入日常生活。每一件单品，皆是精密策划。
+                </p>
+<div class="flex gap-4">
+<a class="w-8 h-8 flex items-center justify-center rounded-full bg-slate-200 hover:bg-primary hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">share</span>
+</a>
+<a class="w-8 h-8 flex items-center justify-center rounded-full bg-slate-200 hover:bg-primary hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">camera_alt</span>
+</a>
+</div>
+</div>
+<div>
+<h4 class="font-bold text-on-background mb-6 chinese-text">选购中心</h4>
+<ul class="space-y-4">
+<li><a class="text-slate-500 hover:text-blue-700 transition-all text-sm chinese-text" href="/products?sort=new">最新到货</a></li>
+<li><a class="text-slate-500 hover:text-blue-700 transition-all text-sm chinese-text" href="/products?sort=designer">设计师联名</a></li>
+<li><a class="text-slate-500 hover:text-blue-700 transition-all text-sm chinese-text" href="/products?category=classic">永恒经典</a></li>
+<li><a class="text-slate-500 hover:text-blue-700 transition-all text-sm chinese-text" href="/products?category=gift">礼品指南</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-on-background mb-6 chinese-text">客户支持</h4>
+<ul class="space-y-4">
+<li><a class="text-slate-500 hover:text-blue-700 transition-all text-sm chinese-text" href="/faq#shipping">配送政策</a></li>
+<li><a class="text-slate-500 hover:text-blue-700 transition-all text-sm chinese-text" href="/faq#returns">退换保障</a></li>
+<li><a class="text-slate-500 hover:text-blue-700 transition-all text-sm chinese-text" href="/terms">可持续发展</a></li>
+<li><a class="text-slate-500 hover:text-blue-700 transition-all text-sm chinese-text" href="/contact">联系我们</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-on-background mb-6 chinese-text">品牌资讯</h4>
+<ul class="space-y-4">
+<li><a class="text-slate-500 hover:text-blue-700 transition-all text-sm chinese-text" href="/about">我们的故事</a></li>
+<li><a class="text-slate-500 hover:text-blue-700 transition-all text-sm chinese-text" href="/terms#sustainability">可持续发展</a></li>
+<li><a class="text-slate-500 hover:text-blue-700 transition-all text-sm chinese-text" href="/about#media">媒体采访</a></li>
+<li><a class="text-slate-500 hover:text-blue-700 transition-all text-sm chinese-text" href="/forum">设计论坛</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-12 mt-16 pt-8 border-t border-outline-variant/10 text-center md:text-left">
+<p class="text-xs text-slate-400 font-body chinese-text">© 2024 The Precision Merchant。版权所有。沪ICP备20240001号</p>
+</div>
+</footer>
+</body></html>

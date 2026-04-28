@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head('礼品指南')}"></head>
+<body class="bg-background text-on-background antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+
+<header th:replace="~{fragments/common :: header}"></header>
+
+<main class="pt-24 min-h-screen">
+    <section class="max-w-4xl mx-auto px-6 py-16">
+        <h1 class="text-4xl font-extrabold tracking-tighter mb-4 chinese-text">礼品指南</h1>
+        <p class="text-outline text-lg mb-12 chinese-text">根据场景、预算与风格，快速挑选更合适的礼品。</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <a href="/products?category=1" class="bg-surface-container rounded-xl p-6 hover:bg-surface-container-high transition-colors group">
+                <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-primary/20">
+                    <span class="material-symbols-outlined text-primary text-2xl">devices</span>
+                </div>
+                <h3 class="text-lg font-bold mb-1">科技数码</h3>
+                <p class="text-sm text-outline">智能设备、配件</p>
+            </a>
+            <a href="/products?category=2" class="bg-surface-container rounded-xl p-6 hover:bg-surface-container-high transition-colors group">
+                <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-primary/20">
+                    <span class="material-symbols-outlined text-primary text-2xl">chair</span>
+                </div>
+                <h3 class="text-lg font-bold mb-1">家居生活</h3>
+                <p class="text-sm text-outline">家具、装饰品</p>
+            </a>
+            <a href="/products?category=3" class="bg-surface-container rounded-xl p-6 hover:bg-surface-container-high transition-colors group">
+                <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-primary/20">
+                    <span class="material-symbols-outlined text-primary text-2xl">watch</span>
+                </div>
+                <h3 class="text-lg font-bold mb-1">时尚配饰</h3>
+                <p class="text-sm text-outline">手表、包袋</p>
+            </a>
+        </div>
+
+        <div class="bg-surface-container-low rounded-xl p-8 text-center">
+            <h2 class="text-2xl font-bold mb-4 chinese-text">按预算挑选</h2>
+            <div class="flex flex-wrap gap-3 justify-center">
+                <a href="/products?maxPrice=200" class="px-4 py-2 bg-surface rounded-lg text-sm hover:bg-primary hover:text-on-primary transition-colors">200元以下</a>
+                <a href="/products?minPrice=200&maxPrice=500" class="px-4 py-2 bg-surface rounded-lg text-sm hover:bg-primary hover:text-on-primary transition-colors">200-500元</a>
+                <a href="/products?minPrice=500&maxPrice=1000" class="px-4 py-2 bg-surface rounded-lg text-sm hover:bg-primary hover:text-on-primary transition-colors">500-1000元</a>
+                <a href="/products?minPrice=1000" class="px-4 py-2 bg-surface rounded-lg text-sm hover:bg-primary hover:text-on-primary transition-colors">1000元以上</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/common :: footer}"></footer>
+
+<script>
+document.getElementById('global-search')?.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        const keyword = e.target.value.trim();
+        if (keyword) window.location.href = '/products?keyword=' + encodeURIComponent(keyword);
+    }
+});
+</script>
+
+</body>
+</html>
